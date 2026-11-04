@@ -11,3 +11,9 @@ void draw() {
   
   text("sleep data", width/2,30);
 }
+
+
+// method to calculate the size of the cirlce
+float calculateCircleSize(float hours) {
+  return hours * 10;
+}
