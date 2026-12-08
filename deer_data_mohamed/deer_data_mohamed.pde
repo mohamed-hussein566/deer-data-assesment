@@ -33,5 +33,19 @@ void setup() {
     println("Could not find sleep_data.csv in: " + dataPath(""));
     return;
   }
+  int count = table.getRowCount();                         // use every night in the file
+  float w = (right - left) / count;                        // shrink the bars to fit them all
+  int step = max(1, ceil(count / 20.0));                   // label only some bars so text doesn't overlap
 
+  // one row of the table = one night = one SleepBar object
+  for (int i = 0; i < count; i++) {
+    TableRow row = table.getRow(i);
+    bars.add(new SleepBar(row.getString(0), // date
+      row.getString(1), // day
+      row.getString(2), // time I went to sleep
+      row.getString(3), // time I woke up
+      row.getFloat(4), // hours slept
+      i, w, i % step == 0));           // position, width, show a label?
+  }
+  layoutBars();
  
