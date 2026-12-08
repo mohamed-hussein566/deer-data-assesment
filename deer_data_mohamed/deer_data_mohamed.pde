@@ -54,3 +54,14 @@ void setup() {
     b.x = left + pos * b.w;
   }
 }
+void draw() {
+  background(18, 22, 50);                                  // dark night-sky background (Adapt)
+  fill(255);
+  textAlign(LEFT, TOP);
+
+  // if the data didn't load, show a message instead of the chart
+  if (table == null) {
+    textSize(16);
+    text("Could not find sleep_data.csv.\nPut it in a folder called data inside your sketch folder.", 40, 40);
+    return;
+  }
