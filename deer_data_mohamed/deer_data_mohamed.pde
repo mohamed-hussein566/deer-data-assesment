@@ -48,4 +48,9 @@ void setup() {
       i, w, i % step == 0));           // position, width, show a label?
   }
   layoutBars();
- 
+ void layoutBars() {
+  for (SleepBar b : bars) {
+    int pos = reversed ? bars.size() - 1 - b.index : b.index;
+    b.x = left + pos * b.w;
+  }
+}
