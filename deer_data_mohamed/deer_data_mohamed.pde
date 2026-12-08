@@ -5,16 +5,6 @@
 // Controls: T = switch between bar view and timeline view
 //           R = reverse the order of the nights
 //           hover over a bar to see its details
-// SCAMPER
-// Substitute : plain bars replaced with traffic-light colours (green 8h+, amber 5-8h, red under 5h)
-// Combine    : the bar view (how long) and the timeline view (when) combined in one chart,
-//              plus an 8-hour goal line
-// Adapt      : adapted a night-sky theme because the data is about night-time
-// Modify     : bars grow upwards when the sketch starts and change shape between views
-// Put to another use : the goal line puts the data to another use as a sleep-target check
-// Eliminate  : gridlines and number labels removed - details only appear when you hover
-// Reverse    : press R to reverse the direction of time
-
 Table table;                                               // the data loaded from the CSV
 ArrayList<SleepBar> bars = new ArrayList<SleepBar>();      // list of all the SleepBar objects
 boolean timeline = false;                                  // false = bar view, true = timeline view
